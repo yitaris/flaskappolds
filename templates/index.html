@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RFID Admin Dashboard</title>
+
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+
+<body>
+    <div class="dashboard-wrapper">
+
+        <!-- Sidebar Toggle Button (Outside sidebar) -->
+        <button class="sidebar-toggle" id="sidebar-toggle">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-header-content">
+                    <i class="bi bi-qr-code-scan"></i>
+                    <span class="title">RFID Panel</span>
+                </div>
+            </div>
+            
+            <!-- Date Selector -->
+            <div class="sidebar-date-section">
+                <label for="global-start-date">Başlangıç Tarihi</label>
+                <input type="date" class="form-control" id="global-start-date">
+                <label for="global-end-date" style="margin-top: 0.75rem;">Bitiş Tarihi</label>
+                <input type="date" class="form-control" id="global-end-date">
+                <button class="btn btn-primary" id="global-fetch-btn" title="Aynı tarih aralığı için cache'den yüklenir">
+                    <i class="bi bi-download"></i> Veri Getir
+                </button>
+                <small class="text-muted d-block mt-2" id="cache-status" style="font-size: 0.75rem;"></small>
+            </div>
+
+            <!-- Current Selectivity -->
+            <div class="sidebar-selectivity" id="sidebar-selectivity" style="display: none;">
+                <div class="sidebar-selectivity-label">Güncel Selectivity</div>
+                <div class="sidebar-selectivity-value" id="current-selectivity-value">-</div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-target="home"><i class="bi bi-house"></i> Anasayfa</li>
+                <li class="menu-item" data-target="table"><i class="bi bi-table"></i> Veri Tablosu</li>
+                <li class="menu-item" data-target="charts"><i class="bi bi-graph-up"></i> Grafikler</li>
+                <li class="menu-item" data-target="selectivity"><i class="bi bi-speedometer2"></i> Selectivity Analiz</li>
+                <li class="menu-item" data-target="my-data"><i class="bi bi-database"></i> Verilerim</li>
+                <li class="menu-item" data-target="settings"><i class="bi bi-gear"></i> Ayarlar</li>
+            </ul>
+        </aside>
+
+        <!-- Content -->
+        <main class="main-content" id="main-content">
+            
+        </main>
+    </div>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+
+</html>

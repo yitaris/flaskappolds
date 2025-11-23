@@ -1,0 +1,149 @@
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="page-title">Selectivity Analiz</h2>
+        </div>
+    </div>
+
+    <!-- Chart Filters -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-funnel"></i> Grafik Filtreleri</h5>
+                    <button class="btn btn-primary" id="print-charts-btn">
+                        <i class="bi bi-printer"></i> Yazdır
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="day-filter" class="form-label">Gün Seçimi</label>
+                            <select class="form-select" id="day-filter">
+                                <option value="all">Tüm Günler</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="time-interval-filter" class="form-label">Zaman Aralığı</label>
+                            <select class="form-select" id="time-interval-filter">
+                                <option value="all">Ham Veri (Tümü)</option>
+                                <option value="10">10 Dakika</option>
+                                <option value="15">15 Dakika</option>
+                                <option value="20">20 Dakika</option>
+                                <option value="30">30 Dakika</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-end">
+                            <button class="btn btn-secondary w-100" id="reset-filters">
+                                <i class="bi bi-arrow-counterclockwise"></i> Filtreleri Sıfırla
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart 1: All Shifts Combined -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-graph-up"></i> SELECTIVITY</h5>
+                    <span class="small" id="all-shifts-avg-label">Ortalama: -</span>
+                </div>
+                <div class="card-body">
+                    <div style="width:100%; height: 300px; position: relative;">
+                        <canvas id="selectivity-chart" style="width:100%;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart 2: Shift 1 -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-graph-up"></i> 1. Vardiya</h5>
+                    <span class="small" id="shift-1-avg-label">Ortalama: -</span>
+                </div>
+                <div class="card-body">
+                    <div style="width:100%; height: 300px; position: relative;">
+                        <canvas id="selectivity-chart-shift-1" style="width:100%;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart 3: Shift 2 -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-graph-up"></i> 2. Vardiya</h5>
+                    <span class="small" id="shift-2-avg-label">Ortalama: -</span>
+                </div>
+                <div class="card-body">
+                    <div style="height: 300px; position: relative;">
+                        <canvas id="selectivity-chart-shift-2"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart 4: Shift 3 -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-graph-up"></i> 3. Vardiya</h5>
+                    <span class="small" id="shift-3-avg-label">Ortalama: -</span>
+                </div>
+                <div class="card-body">
+                    <div style="height: 300px; position: relative;">
+                        <canvas id="selectivity-chart-shift-3"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sequence Data Chart -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-bar-chart"></i> T6 - P3 - P9 Günlük Değerleri</h5>
+                    <div class="d-flex align-items-center gap-3" style="min-width: 250px;">
+                        <label class="text-muted small mb-0" style="white-space: nowrap;">Yükseklik:</label>
+                        <input type="range" class="form-range" id="sequence-chart-height" min="300" max="800" value="500" step="50">
+                        <span class="text-muted small" id="sequence-chart-height-value" style="min-width: 50px;">500px</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="sequence-chart-container" style="height: 500px; position: relative;">
+                        <div id="custom-legend">
+                            <div class="legend-item">
+                              <span class="legend-label">T6</span>
+                              <span class="legend-box" style="background-color:#2563eb;"></span>
+                            </div>
+                            <div class="legend-item">
+                              <span class="legend-label">P3</span>
+                              <span class="legend-box" style="background-color:#10b981;"></span>
+                            </div>
+                            <div class="legend-item">
+                              <span class="legend-label">P9</span>
+                              <span class="legend-box" style="background-color:#f59e0b;"></span>
+                            </div>
+                          </div>
+                        <canvas id="sequence-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

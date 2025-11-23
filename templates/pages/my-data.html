@@ -1,0 +1,75 @@
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="page-title">Verilerim</h2>
+            <p class="text-muted">Kaydedilmiş verilerinizi buradan görüntüleyebilir ve yükleyebilirsiniz.</p>
+        </div>
+    </div>
+
+    <!-- Save Current Data Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-save"></i> Mevcut Veriyi Kaydet</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row align-items-end">
+                        <div class="col-md-4">
+                            <label for="save-data-name" class="form-label">Kayıt Adı</label>
+                            <input type="text" class="form-control" id="save-data-name" placeholder="Örn: Ocak 2025 Analizi">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Tarih Aralığı</label>
+                            <div class="form-control bg-light" id="save-data-date-range" style="padding: 0.625rem 0.75rem;">
+                                <small class="text-muted">Tarih seçilmedi</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-primary w-100" id="save-current-data-btn" disabled>
+                                <i class="bi bi-floppy"></i> Kaydet
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Saved Data List -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <h5 class="mb-0"><i class="bi bi-folder"></i> Kaydedilmiş Veriler</h5>
+                    <div class="d-flex gap-2">
+                        <div class="input-group" style="width: 300px;">
+                            <span class="input-group-text"><i class="bi bi-search"></i></span>
+                            <input type="text" class="form-control" id="my-data-search-input" placeholder="Ara...">
+                            <button class="btn btn-outline-secondary" type="button" id="my-data-search-clear" style="display: none;">
+                                <i class="bi bi-x"></i>
+                            </button>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger" id="clear-all-data-btn">
+                            <i class="bi bi-trash"></i> Tümünü Sil
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info mb-3" role="alert">
+                        <i class="bi bi-info-circle"></i> <strong>Bilgi:</strong> Veriler otomatik olarak localStorage'da saklanır. 
+                        Aynı tarih aralığını tekrar seçtiğinizde veriler otomatik olarak cache'den yüklenir.
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-muted">
+                            <span id="my-data-result-count">0</span> kayıt gösteriliyor
+                        </small>
+                    </div>
+                    <div id="saved-data-list">
+                        <p class="text-muted text-center py-4">Henüz kaydedilmiş veri yok.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
